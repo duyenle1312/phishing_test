@@ -177,3 +177,14 @@ Deploys cleanly to [Vercel](https://vercel.com) — add the two environment vari
   Consider pinning exact versions so an upstream update can't break the build.
 - Next.js 16 deprecates the `middleware.ts` convention in favour of `proxy`.
   You can migrate with `npx @next/codemod@canary middleware-to-proxy .`.
+
+## What's on the page now, from top to bottom:
+
+1. **Opening section:** red banner, plus three short takeaways (**Pause → Inspect → Verify**) for people who won't scroll.
+2. **What gave this email away:** changes depending on which email the person clicked (picked from `template_id`, with clues stored in `lib/templates.ts`). For example, the Google Drive email shows five clues: a colleague's name used to build trust, an address that wasn't Google's, the "before access expires" pressure, a file nobody expected, and a link that didn't go to Google.
+3. **If this had been real:** a stolen password, malware, and the person's account being used to phish colleagues. Cites Verizon's 2024 Data Breach Investigations Report (68% of breaches involved a human element).
+4. **Learn to read a link:** a colour-coded breakdown of `drive.google.com.share-docs.net`, how to check a link on a computer and on a phone, and lookalike domains like `rnicrosoft.com` and `rilaglobaI.com`.
+5. **8 warning signs:** each with a concrete example, including a note that AI has made typos rarer, so spelling mistakes aren't a reliable sign any more.
+6. **Spot-the-phish quiz:** 4 scenarios (a disguised link, a lookalike domain, a fake CEO gift-card request, repeated sign-in approval prompts). Each answer shows an explanation, and there's a score at the end.
+7. **Clicked a real one? Act fast:** what to do in four steps, next to protective habits (e.g. a password manager won't fill in your password on a fake site).
+8. **Know the attack types:** phishing, spear phishing, CEO fraud, plus phishing by text and phone, QR-code phishing, repeated sign-in prompts and AI deepfakes.
