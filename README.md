@@ -49,16 +49,69 @@ more. Keep the table's data limited to what you see above — do not store anyth
 
 > A sample database dump is included in `backup/` for reference.
 
+## Sending emails — the campaign dashboard
+
+As well as the read-only results view on `/`, there is a password-protected
+**sender dashboard** at `/dashboard` for composing and sending simulations.
+
+1. Go to `/dashboard` and enter the password (`DASHBOARD_PASSWORD`).
+2. Pick a template — you get a live preview of the exact email.
+3. Enter **recipients** (one per line, `Name <email>` or a bare email) and an
+   optional **BCC** list.
+4. Click send. Each recipient gets their **own** email with a personalised
+   tracking link (`/test?template_id=<id>&email=<their-email>`), so clicks are
+   attributed to the right person. The BCC list is copied on every message.
+
+Emails are sent through the [Brevo](https://www.brevo.com) transactional API
+from `BREVO_SENDER_EMAIL` (default `hello@rilaglobal.com`, which must be a
+verified sender in Brevo).
+
+### Email templates
+
+The templates live as plain HTML in the [`emails/`](emails) folder — this is the
+single source of truth, so you can open, edit, or copy them directly:
+
+| File                                | Template |
+| ----------------------------------- | -------- |
+| `emails/template-1-recycle-bin.html`  | "Deleted files / Recycle Bin" notice |
+| `emails/template-2-google-drive.html` | Google Drive "A file has been shared with you" |
+
+Each file uses `{{TRACKING_URL}}`, `{{RECIPIENT_NAME}}` and `{{RECIPIENT_EMAIL}}`
+placeholders, filled in per recipient by `lib/renderTemplate.ts`. Register a new
+template by adding its HTML file and an entry in `lib/templates.ts`.
+
 ## Environment variables
 
 Create a `.env.local` file in the project root:
 
 ```bash
+# Supabase (click tracking) — public values, safe in the browser
 NEXT_PUBLIC_SUPABASE_URL=your-supabase-project-url
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=your-supabase-anon-key
+
+# Brevo (sending)
+BREVO_API_KEY=your-brevo-api-key
+BREVO_SENDER_EMAIL=hello@rilaglobal.com
+
+# Sender dashboard
+DASHBOARD_PASSWORD=choose-a-password
+
+# Base URL used to build tracking links in emails
+NEXT_PUBLIC_APP_URL=https://rila-notifications.vercel.app
 ```
 
-Both are the public Supabase values (safe to expose to the browser). These feed both the SSR auth client (`utils/supabase/`) and the anon tracking client (`utils/anonClient.js`).
+The Supabase values feed both the SSR auth client (`utils/supabase/`) and the
+anon tracking client (`utils/anonClient.js`). `BREVO_API_KEY` and
+`DASHBOARD_PASSWORD` are server-only secrets — never prefix them with
+`NEXT_PUBLIC_`. See [`.env.example`](.env.example) for the full list.
+
+> **Local dev gotcha.** If `npm run dev` ignores `.env.local` (e.g. the
+> dashboard rejects the correct password, or sends fail with a missing API key),
+> your shell has a stray `__NEXT_PROCESSED_ENV` / `NODE_ENV` exported from an
+> earlier Next.js process. That flag makes `@next/env` skip loading `.env.local`.
+> Fix it by opening a **fresh terminal**, or run:
+> `unset __NEXT_PROCESSED_ENV NEXT_RUNTIME && npm run dev`.
+> This only affects local dev — Vercel is unaffected.
 
 ## Clone and run locally
 
@@ -99,13 +152,24 @@ Deploys cleanly to [Vercel](https://vercel.com) — add the two environment vari
 
 ## Project structure
 
-| Path                      | Purpose                                                     |
-| ------------------------- | ---------------------------------------------------------- |
-| `app/test/page.tsx`       | Landing page that records the click and shows the lesson.  |
-| `components/cyber.tsx`    | The security-awareness explainer shown after a click.      |
-| `utils/anonClient.js`     | Browser Supabase client used to write click data.          |
-| `utils/supabase/`         | SSR Supabase clients (server, middleware) for auth.        |
-| `backup/`                 | Sample database dump.                                       |
+| Path                                 | Purpose                                                        |
+| ------------------------------------ | -------------------------------------------------------------- |
+| `app/page.tsx`                       | Results dashboard — click activity, with a link to the sender. |
+| `app/dashboard/page.tsx`             | Password-gated sender UI (redirects to login if locked).       |
+| `app/dashboard/login/page.tsx`       | Password prompt for the sender dashboard.                      |
+| `components/dashboard/dashboard-client.tsx` | The compose form: template, recipients, BCC, live preview. |
+| `app/api/dashboard/login` / `logout` | Sets/clears the dashboard auth cookie.                         |
+| `app/api/dashboard/preview`          | Renders a template's HTML for the preview iframe.              |
+| `app/api/dashboard/send`             | Sends personalised emails via the Brevo API.                   |
+| `emails/`                            | HTML email templates (the single source of truth).            |
+| `lib/templates.ts`                   | Template registry (metadata; client-safe).                     |
+| `lib/renderTemplate.ts`              | Server-only: reads `emails/*.html` and fills placeholders.     |
+| `lib/dashboardAuth.ts`               | Password hashing + cookie check for the dashboard.             |
+| `app/test/page.tsx`                  | Landing page that records the click and shows the lesson.      |
+| `components/cyber.tsx`               | The security-awareness explainer shown after a click.          |
+| `utils/anonClient.js`                | Browser Supabase client used to write click data.              |
+| `utils/supabase/`                    | SSR Supabase clients (server, middleware) for auth.            |
+| `backup/`                            | Sample database dump.                                          |
 
 ## Notes
 

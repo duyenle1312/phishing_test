@@ -153,10 +153,10 @@ const CyberSecurityInfo = () => {
           <p className="text-sm text-slate-200 sm:text-base">
             Have a question or suspect an email is phishing? Email{" "}
             <a
-              href="mailto:duyen@rilaglobal.com"
+              href="mailto:tsvetta@rilaglobal.com"
               className="font-semibold text-white underline decoration-slate-500 underline-offset-4 transition hover:decoration-white"
             >
-              duyen@rilaglobal.com
+              tsvetta@rilaglobal.com
             </a>
           </p>
         </div>

@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { Send } from "lucide-react";
 import { supabase } from '@/utils/anonClient';
 
 export const dynamic = 'force-dynamic';
@@ -50,17 +52,26 @@ export default async function Instruments() {
 
   return (
     <div className="max-w-5xl mx-auto xl:my-20 md:py-16 py-12 flex flex-col gap-8 px-5">
-      <header className="flex flex-col gap-2">
-        <span className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-blue-600">
-          <span className="h-2 w-2 rounded-full bg-blue-500" />
-          Security Awareness
-        </span>
-        <h1 className="text-3xl font-semibold tracking-tight text-gray-900">
-          Phishing Simulation Dashboard
-        </h1>
-        <p className="text-sm text-gray-500">
-          Click activity recorded across your awareness-training campaigns.
-        </p>
+      <header className="flex flex-wrap items-start justify-between gap-4">
+        <div className="flex flex-col gap-2">
+          <span className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-blue-600">
+            <span className="h-2 w-2 rounded-full bg-blue-500" />
+            Security Awareness
+          </span>
+          <h1 className="text-3xl font-semibold tracking-tight text-gray-900">
+            Phishing Simulation Dashboard
+          </h1>
+          <p className="text-sm text-gray-500">
+            Click activity recorded across your awareness-training campaigns.
+          </p>
+        </div>
+        <Link
+          href="/dashboard"
+          className="inline-flex items-center gap-2 rounded-lg bg-blue-600 px-4 py-2 text-sm font-medium text-white transition hover:bg-blue-700"
+        >
+          <Send className="h-4 w-4" />
+          Send simulation
+        </Link>
       </header>
 
       <section className="grid grid-cols-1 gap-4 sm:grid-cols-3">

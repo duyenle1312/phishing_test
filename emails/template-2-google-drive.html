@@ -1,0 +1,94 @@
+<!--
+  Template 2 — Google Drive "A file has been shared with you"
+  Simulated phishing email for authorised security-awareness training.
+
+  Placeholders (filled in by lib/renderTemplate.ts, per recipient):
+    {{TRACKING_URL}}    full tracking link -> /test?template_id=2&email=...
+    {{RECIPIENT_NAME}}  display name of the recipient
+    {{RECIPIENT_EMAIL}} email address of the recipient
+-->
+<div style="margin:0;padding:0;background-color:#f1f3f4;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f1f3f4;">
+    <tr>
+      <td align="center" style="padding:24px 12px;">
+        <table role="presentation" width="512" cellpadding="0" cellspacing="0"
+          style="max-width:512px;width:100%;background:#ffffff;border:1px solid #e0e0e0;border-radius:8px;
+                 overflow:hidden;font-family:'Google Sans',Roboto,Arial,Helvetica,sans-serif;color:#202124;">
+          <!-- Drive logo header -->
+          <tr>
+            <td style="padding:24px 24px 8px 24px;">
+              <img src="https://ssl.gstatic.com/images/branding/product/1x/drive_2020q4_48dp.png"
+                width="40" height="40" alt="Google Drive"
+                style="border:0;display:inline-block;vertical-align:middle;" />
+              <span style="font-size:15px;color:#5f6368;vertical-align:middle;padding-left:8px;">Google Drive</span>
+            </td>
+          </tr>
+
+          <!-- Sharer line -->
+          <tr>
+            <td style="padding:8px 24px 0 24px;">
+              <table role="presentation" cellpadding="0" cellspacing="0">
+                <tr>
+                  <td style="width:40px;vertical-align:top;">
+                    <div style="width:40px;height:40px;border-radius:50%;background:#1a73e8;color:#ffffff;
+                                font-size:18px;line-height:40px;text-align:center;font-weight:500;">T</div>
+                  </td>
+                  <td style="padding-left:12px;vertical-align:middle;">
+                    <div style="font-size:16px;color:#202124;line-height:1.4;">
+                      <strong>Tsvetta Kaleynska</strong> shared a file
+                    </div>
+                    <div style="font-size:13px;color:#5f6368;">tsvetta@rilaglobal.com</div>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Message -->
+          <tr>
+            <td style="padding:20px 24px 4px 24px;font-size:14px;color:#3c4043;line-height:1.6;">
+              Hi {{RECIPIENT_NAME}}, a file has been shared with you. Review it before access expires.
+            </td>
+          </tr>
+
+          <!-- File card -->
+          <tr>
+            <td style="padding:12px 24px 4px 24px;">
+              <a href="{{TRACKING_URL}}" target="_blank" rel="noopener noreferrer"
+                style="text-decoration:none;color:inherit;display:block;">
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0"
+                  style="border:1px solid #dadce0;border-radius:8px;">
+                  <tr>
+                    <td style="width:56px;text-align:center;padding:16px 0 16px 8px;vertical-align:middle;">
+                      <img src="https://ssl.gstatic.com/docs/doclist/images/mediatype/icon_1_spreadsheet_x32.png"
+                        width="32" height="32" alt="Spreadsheet"
+                        style="border:0;display:inline-block;" />
+                    </td>
+                    <td style="padding:12px 12px 12px 4px;vertical-align:middle;">
+                      <div style="font-size:14px;color:#202124;font-weight:500;line-height:1.3;">
+                        Q4 Payroll Adjustments 2026.xlsx
+                      </div>
+                      <div style="font-size:12px;color:#5f6368;">Google Sheets</div>
+                    </td>
+                  </tr>
+                </table>
+              </a>
+            </td>
+          </tr>
+
+          <!-- Open button -->
+          <tr>
+            <td style="padding:16px 24px 24px 24px;">
+              <a href="{{TRACKING_URL}}" target="_blank" rel="noopener noreferrer"
+                style="display:inline-block;background-color:#1a73e8;color:#ffffff;text-decoration:none;
+                       font-size:14px;font-weight:500;line-height:36px;padding:0 24px;border-radius:4px;">
+                Open
+              </a>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</div>

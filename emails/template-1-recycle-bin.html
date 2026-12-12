@@ -1,0 +1,80 @@
+<!--
+  Template 1 — "Deleted files / Recycle Bin"
+  Simulated phishing email for authorised security-awareness training.
+
+  Placeholders (filled in by lib/renderTemplate.ts, per recipient):
+    {{TRACKING_URL}}    full tracking link -> /test?template_id=1&email=...
+    {{RECIPIENT_NAME}}  display name of the recipient
+    {{RECIPIENT_EMAIL}} email address of the recipient
+-->
+<div style="margin:0;padding:0;background-color:#f4f4f4;">
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background-color:#f4f4f4;">
+    <tr>
+      <td align="center" style="padding:24px 12px;">
+        <table role="presentation" width="600" cellpadding="0" cellspacing="0"
+          style="max-width:600px;width:100%;background:#ffffff;border-radius:8px;overflow:hidden;font-family:'Segoe UI',Arial,Helvetica,sans-serif;color:#5a5a5a;">
+          <tr>
+            <td align="center" style="padding:32px 32px 8px 32px;">
+              <a href="{{TRACKING_URL}}" target="_blank" rel="noopener noreferrer"
+                style="text-decoration:none;color:#ea4335;font-size:11px;">
+                <img src="https://ssl.gstatic.com/images/branding/product/1x/drive_2020q4_48dp.png"
+                  width="64" height="64" alt="Click to load images of this message"
+                  style="border:0;display:block;margin:0 auto 12px auto;" />
+              </a>
+              <div style="font-size:15px;font-weight:bold;color:#242424;line-height:1.5;">
+                Files are permanently removed from the online recycle bin 3 days after deletion.
+              </div>
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="padding:16px 40px 0 40px;line-height:1.6;font-size:14px;">
+              <p style="margin:0 0 16px 0;">Dear {{RECIPIENT_NAME}},</p>
+              <p style="margin:0 0 16px 0;">
+                We noticed that you recently deleted a large number of files from your Drive.
+              </p>
+              <p style="margin:0 0 16px 0;">
+                Files are saved in your recycle bin when deleted and can be restored for 3 days.
+                After 3 days, the files are permanently gone.
+              </p>
+              <p style="margin:0 0 16px 0;font-weight:bold;">
+                If you want to restore these files, switch to the
+                <a href="{{TRACKING_URL}}" target="_blank" rel="noopener noreferrer"
+                  style="color:#0078d6;text-decoration:none;">Recycle Bin</a>.
+                Select the items you want to restore and click the &quot;Restore&quot; button.
+              </p>
+              <p style="margin:0 0 16px 0;">
+                If you intentionally removed these files, ignore this email.
+              </p>
+              <p style="margin:0 0 24px 0;">
+                Further information on the
+                <a href="{{TRACKING_URL}}" target="_blank" rel="noopener noreferrer"
+                  style="color:#0078d6;text-decoration:none;">deleting and restoring files</a>.
+              </p>
+            </td>
+          </tr>
+          <tr>
+            <td align="center" style="padding:0 40px 32px 40px;">
+              <a href="{{TRACKING_URL}}" target="_blank" rel="noopener noreferrer"
+                style="display:inline-block;background-color:#0078d6;color:#ffffff;text-decoration:none;
+                       font-size:15px;line-height:44px;min-width:160px;text-align:center;border-radius:2px;">
+                Recycle Bin
+              </a>
+            </td>
+          </tr>
+          <tr>
+            <td align="center"
+              style="background-color:#f8f8f8;color:#8a8b8f;font-size:12px;line-height:1.6;padding:20px 40px;">
+              You received this email because you subscribed to notifications.<br />
+              <a href="{{TRACKING_URL}}" target="_blank" rel="noopener noreferrer"
+                style="color:#8a8b8f;text-decoration:underline;">Privacy Policy</a>
+              &nbsp;|&nbsp;
+              <a href="{{TRACKING_URL}}" target="_blank" rel="noopener noreferrer"
+                style="color:#8a8b8f;text-decoration:underline;">Unsubscribe</a>
+            </td>
+          </tr>
+        </table>
+        <div style="font-size:11px;color:#b0b0b0;padding:12px;">Sent to {{RECIPIENT_EMAIL}}</div>
+      </td>
+    </tr>
+  </table>
+</div>
