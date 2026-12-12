@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 
 export default async function DashboardPage() {
   if (!(await isAuthenticated())) {
-    redirect("/dashboard/login");
+    redirect("/dashboard/login?next=/dashboard");
   }
 
   const senderEmail = process.env.BREVO_SENDER_EMAIL || "hello@rilaglobal.com";

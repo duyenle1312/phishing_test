@@ -1,11 +1,24 @@
 "use client";
 
-import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { Suspense, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Lock } from "lucide-react";
 
-export default function DashboardLogin() {
+/**
+ * Only allow redirecting to an internal, same-origin path. This blocks
+ * open-redirect attacks via e.g. ?next=https://evil.com or ?next=//evil.com.
+ */
+function sanitizeNext(value: string | null): string {
+  if (!value) return "/dashboard";
+  if (!value.startsWith("/")) return "/dashboard";
+  if (value.startsWith("//") || value.startsWith("/\\")) return "/dashboard";
+  return value;
+}
+
+function LoginForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const next = sanitizeNext(searchParams.get("next"));
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -21,7 +34,7 @@ export default function DashboardLogin() {
         body: JSON.stringify({ password }),
       });
       if (res.ok) {
-        router.push("/dashboard");
+        router.push(next);
         router.refresh();
       } else {
         const data = await res.json().catch(() => ({}));
@@ -49,7 +62,7 @@ export default function DashboardLogin() {
               Campaign Dashboard
             </h1>
             <p className="text-sm text-gray-500">
-              Enter the password to send simulations.
+              Enter the password to continue.
             </p>
           </div>
         </div>
@@ -77,5 +90,13 @@ export default function DashboardLogin() {
         </button>
       </form>
     </div>
+  );
+}
+
+export default function DashboardLogin() {
+  return (
+    <Suspense>
+      <LoginForm />
+    </Suspense>
   );
 }

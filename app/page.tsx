@@ -1,6 +1,8 @@
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Send } from "lucide-react";
 import { supabase } from '@/utils/anonClient';
+import { isAuthenticated } from "@/lib/dashboardAuth";
 
 export const dynamic = 'force-dynamic';
 
@@ -26,6 +28,10 @@ function formatDate(value: string | null) {
 }
 
 export default async function Instruments() {
+  if (!(await isAuthenticated())) {
+    redirect("/dashboard/login?next=/");
+  }
+
   const { data } = await supabase
     .from("phishing_test")
     .select()
@@ -51,7 +57,7 @@ export default async function Instruments() {
   ];
 
   return (
-    <div className="max-w-5xl mx-auto xl:my-20 md:py-16 py-12 flex flex-col gap-8 px-5">
+    <div className="max-w-5xl mx-auto xl:mt-8 xl:mb-20 md:pt-8 md:pb-16 pt-6 pb-12 flex flex-col gap-8 px-5">
       <header className="flex flex-wrap items-start justify-between gap-4">
         <div className="flex flex-col gap-2">
           <span className="inline-flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-blue-600">
