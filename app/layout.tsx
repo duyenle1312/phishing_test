@@ -15,8 +15,9 @@ const defaultUrl = process.env.VERCEL_URL
 
 export const metadata = {
   metadataBase: new URL(defaultUrl),
-  title: "Next.js and Supabase Starter Kit",
-  description: "The fastest way to build apps with Next.js and Supabase",
+  title: "Phishing Simulation & Security Awareness Test",
+  description:
+    "Internal tool for authorised phishing simulations — send mock phishing emails to your own staff, track clicks, and train them to spot real attacks.",
 };
 
 const geistSans = Geist({
