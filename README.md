@@ -4,8 +4,10 @@ An internal tool for running **authorised phishing simulations** for employee se
 
 > ⚠️ **Authorised use only.** This is a defensive training tool intended to be run against your own organisation's staff, with management approval. It is not for targeting anyone outside your organisation.
 
-Built with [Next.js](https://nextjs.org) (App Router) + [Supabase](https://supabase.com),
-styled with [Tailwind CSS](https://tailwindcss.com) and [shadcn/ui](https://ui.shadcn.com/).
+
+![Dashboard](./public/dashboard.png)
+
+Built with [Next.js](https://nextjs.org), [Supabase](https://supabase.com), [Brevo API](https://www.brevo.com), styled with [Tailwind CSS](https://tailwindcss.com) and [shadcn/ui](https://ui.shadcn.com/), deploy on [Vercel](vercel.com) with the help of [Claude](claude.ai).
 
 ## How it works
 
@@ -105,15 +107,7 @@ anon tracking client (`utils/anonClient.js`). `BREVO_API_KEY` and
 `DASHBOARD_PASSWORD` are server-only secrets — never prefix them with
 `NEXT_PUBLIC_`. See [`.env.example`](.env.example) for the full list.
 
-> **Local dev gotcha.** If `npm run dev` ignores `.env.local` (e.g. the
-> dashboard rejects the correct password, or sends fail with a missing API key),
-> your shell has a stray `__NEXT_PROCESSED_ENV` / `NODE_ENV` exported from an
-> earlier Next.js process. That flag makes `@next/env` skip loading `.env.local`.
-> Fix it by opening a **fresh terminal**, or run:
-> `unset __NEXT_PROCESSED_ENV NEXT_RUNTIME && npm run dev`.
-> This only affects local dev — Vercel is unaffected.
-
-## Clone and run locally
+## Run locally
 
 1. Create a Supabase project [via the dashboard](https://database.new) and run the table SQL above.
 
@@ -170,21 +164,3 @@ Deploys cleanly to [Vercel](https://vercel.com) — add the two environment vari
 | `utils/anonClient.js`                | Browser Supabase client used to write click data.              |
 | `utils/supabase/`                    | SSR Supabase clients (server, middleware) for auth.            |
 | `backup/`                            | Sample database dump.                                          |
-
-## Notes
-
-- `next` and the Supabase packages are pinned to `latest` in `package.json`.
-  Consider pinning exact versions so an upstream update can't break the build.
-- Next.js 16 deprecates the `middleware.ts` convention in favour of `proxy`.
-  You can migrate with `npx @next/codemod@canary middleware-to-proxy .`.
-
-## What's on the page now, from top to bottom:
-
-1. **Opening section:** red banner, plus three short takeaways (**Pause → Inspect → Verify**) for people who won't scroll.
-2. **What gave this email away:** changes depending on which email the person clicked (picked from `template_id`, with clues stored in `lib/templates.ts`). For example, the Google Drive email shows five clues: a colleague's name used to build trust, an address that wasn't Google's, the "before access expires" pressure, a file nobody expected, and a link that didn't go to Google.
-3. **If this had been real:** a stolen password, malware, and the person's account being used to phish colleagues. Cites Verizon's 2024 Data Breach Investigations Report (68% of breaches involved a human element).
-4. **Learn to read a link:** a colour-coded breakdown of `drive.google.com.share-docs.net`, how to check a link on a computer and on a phone, and lookalike domains like `rnicrosoft.com` and `rilaglobaI.com`.
-5. **8 warning signs:** each with a concrete example, including a note that AI has made typos rarer, so spelling mistakes aren't a reliable sign any more.
-6. **Spot-the-phish quiz:** 4 scenarios (a disguised link, a lookalike domain, a fake CEO gift-card request, repeated sign-in approval prompts). Each answer shows an explanation, and there's a score at the end.
-7. **Clicked a real one? Act fast:** what to do in four steps, next to protective habits (e.g. a password manager won't fill in your password on a fake site).
-8. **Know the attack types:** phishing, spear phishing, CEO fraud, plus phishing by text and phone, QR-code phishing, repeated sign-in prompts and AI deepfakes.

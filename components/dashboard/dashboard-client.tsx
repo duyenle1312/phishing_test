@@ -273,7 +273,7 @@ export default function DashboardClient({
               value={recipientsText}
               onChange={(e) => setRecipientsText(e.target.value)}
               rows={5}
-              placeholder={"Ivanna Ivanova <ivanna@rilaglobal.com>\njohn@rilaglobal.com"}
+              placeholder={"Duyen Le <duyen@rilaglobal.com>\njohn@rilaglobal.com"}
               className={`${inputClass} font-mono`}
             />
           </div>
