@@ -7,7 +7,7 @@ An internal tool for running **authorised phishing simulations** for employee se
 
 ![Dashboard](./public/dashboard.png)
 
-Built with [Next.js](https://nextjs.org), [Supabase](https://supabase.com), [Brevo API](https://www.brevo.com), styled with [Tailwind CSS](https://tailwindcss.com) and [shadcn/ui](https://ui.shadcn.com/), deploy on [Vercel](vercel.com) with the help of [Claude](claude.ai).
+Built with [Next.js](https://nextjs.org), [Supabase](https://supabase.com), [Brevo API](https://www.brevo.com), styled with [Tailwind CSS](https://tailwindcss.com) and [shadcn/ui](https://ui.shadcn.com/), deploy on [Vercel](vercel.com) with the help of [Claude Code](https://claude.ai).
 
 ## How it works
 
