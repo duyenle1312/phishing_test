@@ -6,7 +6,7 @@ import path from "node:path";
 import { getTemplateMeta } from "./templates";
 
 export type RenderVars = {
-  /** Full tracking link, e.g. https://host/test?template_id=1&email=... */
+  /** Full tracking link, e.g. https://host/security-awareness?template_id=1&email=... */
   trackingUrl: string;
   /** Recipient display name shown in the greeting. */
   name: string;
@@ -29,7 +29,7 @@ export function buildTrackingUrl(templateId: number, email: string): string {
   const base = (
     process.env.NEXT_PUBLIC_APP_URL || "https://rila-notifications.vercel.app"
   ).replace(/\/$/, "");
-  return `${base}/test?template_id=${templateId}&email=${encodeURIComponent(email)}`;
+  return `${base}/security-awareness?template_id=${templateId}&email=${encodeURIComponent(email)}`;
 }
 
 /**

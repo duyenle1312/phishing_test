@@ -12,20 +12,20 @@ styled with [Tailwind CSS](https://tailwindcss.com) and [shadcn/ui](https://ui.s
 1. **Send the bait email.** You compose a simulated phishing email (e.g. in Gmail) that looks like a real message, containing a tracking link such as:
 
    ```
-   https://rila-notifications.vercel.app/test?template_id=1&email=duyen@rilaglobal.com
+   https://rila-notifications.vercel.app/security-awareness?template_id=1&email=duyen@rilaglobal.com
    ```
 
    - `template_id` — which email template / campaign this click belongs to.
    - `email` — the recipient the link was sent to, so you know who clicked.
 
-2. **Recipient clicks the link.** They land on the `/test` page (`app/test/page.tsx`).
+2. **Recipient clicks the link.** They land on the `/security-awareness` page (`app/security-awareness/page.tsx`).
 
 3. **The click is recorded.** On load, the page reads `template_id` and `email` from the query string and calls Supabase:
    - If a row for that `(template_id, email)` pair already exists, it increments
      `number_of_click` and updates `latest_timestamp`.
    - Otherwise it inserts a new row with `number_of_click = 1`.
 
-4. **The recipient is educated.** The `/test` page renders `components/cyber.tsx`, explaining that this was an authorised simulation and how to identify phishing in future — no harm done.
+4. **The recipient is educated.** The `/security-awareness` page renders `components/cyber.tsx`, explaining that this was an authorised simulation and how to identify phishing in future — no harm done.
 
 5. **You review results** in the Supabase `phishing_test` table to see who clicked and how often.
 
@@ -59,7 +59,7 @@ As well as the read-only results view on `/`, there is a password-protected
 3. Enter **recipients** (one per line, `Name <email>` or a bare email) and an
    optional **BCC** list.
 4. Click send. Each recipient gets their **own** email with a personalised
-   tracking link (`/test?template_id=<id>&email=<their-email>`), so clicks are
+   tracking link (`/security-awareness?template_id=<id>&email=<their-email>`), so clicks are
    attributed to the right person. The BCC list is copied on every message.
 
 Emails are sent through the [Brevo](https://www.brevo.com) transactional API
@@ -136,7 +136,7 @@ anon tracking client (`utils/anonClient.js`). `BREVO_API_KEY` and
 5. Test the tracking flow locally by visiting:
 
    ```
-   http://localhost:3000/test?template_id=1&email=you@example.com
+   http://localhost:3000/security-awareness?template_id=1&email=you@example.com
    ```
 
    then check the `phishing_test` table in Supabase for the recorded click.
@@ -165,7 +165,7 @@ Deploys cleanly to [Vercel](https://vercel.com) — add the two environment vari
 | `lib/templates.ts`                   | Template registry (metadata; client-safe).                     |
 | `lib/renderTemplate.ts`              | Server-only: reads `emails/*.html` and fills placeholders.     |
 | `lib/dashboardAuth.ts`               | Password hashing + cookie check for the dashboard.             |
-| `app/test/page.tsx`                  | Landing page that records the click and shows the lesson.      |
+| `app/security-awareness/page.tsx`    | Landing page that records the click and shows the lesson.      |
 | `components/cyber.tsx`               | The security-awareness explainer shown after a click.          |
 | `utils/anonClient.js`                | Browser Supabase client used to write click data.              |
 | `utils/supabase/`                    | SSR Supabase clients (server, middleware) for auth.            |
